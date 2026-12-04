@@ -1,0 +1,8 @@
+[SYNTHETIC EXAMPLE — NOT A REAL PATIENT]
+Age group: adult
+Presenting context: fatigue reported for several weeks.
+Synthetic laboratory values:
+- Haemoglobin: 10.8 g/dL
+- MCV: 74 fL
+- Ferritin: 8 ng/mL
+No personal identifiers or real patient details are included.

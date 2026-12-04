@@ -69,6 +69,10 @@ No patient data is collected. Live evidence is retrieved from public drug-label 
 }
 ```
 
+## Related prototype: MedAgentX
+
+`prototypes/medagentx/` holds an earlier local multi-agent prototype over de-identified clinical text (summary, literature context, risk flags, evidence check and report draft). It is kept here because it works on the same question as this benchmark: is a clinical claim supported by the evidence? It is a research prototype, not a medical device.
+
 ## Author
 
 Muzammal Hussain, independent researcher, Glasgow, United Kingdom.
