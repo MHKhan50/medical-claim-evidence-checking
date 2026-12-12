@@ -99,7 +99,7 @@ No patient data is collected. Live evidence is retrieved from public drug-label 
 ```bibtex
 @software{hussain2026medevidence,
   author = {Hussain, Muzammal},
-  title  = {{MedEvidence-AgentBench: checking medication-safety claims against official drug labels}},
+  title  = {{Medical claim evidence checking: drug-label claims and a PubMedQA shortcut study}},
   year   = {2026},
   url    = {https://github.com/MHKhan50/medical-claim-evidence-checking}
 }
