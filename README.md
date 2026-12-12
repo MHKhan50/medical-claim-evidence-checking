@@ -101,7 +101,7 @@ No patient data is collected. Live evidence is retrieved from public drug-label 
   author = {Hussain, Muzammal},
   title  = {{MedEvidence-AgentBench: checking medication-safety claims against official drug labels}},
   year   = {2026},
-  url    = {https://github.com/MHKhan50/med-evidence-agentbench}
+  url    = {https://github.com/MHKhan50/medical-claim-evidence-checking}
 }
 ```
 
