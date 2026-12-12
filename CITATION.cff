@@ -1,11 +1,12 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "MedEvidence-AgentBench: checking medication-safety claims against official drug labels"
+title: "Medical claim evidence checking: drug-label claims and a PubMedQA shortcut study"
+abstract: "On PubMedQA-L (1,000 expert-labelled questions), a TF-IDF classifier reaches the same macro-F1 from the question alone (0.40) as from the abstract evidence (0.39), and adding the evidence does not help; only the conclusion clearly does (0.52). Includes a prototype that checks medication-safety claims against DailyMed drug labels."
 version: 0.1.0
-date-released: 2026-11-25
+date-released: 2026-12-12
 type: software
 license: MIT
-repository-code: "https://github.com/MHKhan50/med-evidence-agentbench"
+repository-code: "https://github.com/MHKhan50/medical-claim-evidence-checking"
 authors:
   - family-names: Hussain
     given-names: Muzammal
@@ -17,3 +18,5 @@ keywords:
   - DailyMed
   - retrieval
   - LLM agents
+  - PubMedQA
+  - shortcut learning

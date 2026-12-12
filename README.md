@@ -1,4 +1,6 @@
-# MedEvidence-AgentBench v0.1.0
+# Medical claim evidence checking: drug-label claims and a PubMedQA shortcut study
+
+Version 0.1.0
 
 A lightweight, reproducible **Agentic NLP** benchmark for checking whether medication-safety claims are supported by evidence in official Structured Product Label (SPL) documents.
 
@@ -46,6 +48,40 @@ The initial version favours precision and abstention over unsupported conclusion
 - TF-IDF retrieval baseline (scikit-learn)
 - JSON trace includes agent steps, retrieved passages, source URL, and scores
 - `pytest -q` runs offline tests
+
+## Real-data study: can an evidence label be predicted without the evidence?
+
+`pubmedqa_study/pubmedqa_study.py` uses PubMedQA-L (Jin et al., 2019; MIT licence): 1,000 research questions from
+PubMed titles, each with the abstract's context paragraphs, its conclusion, and an expert label (yes 55%,
+no 34%, maybe 11%). A claim checker should need the evidence, so the same simple classifier
+(TF-IDF words and bigrams, logistic regression, 10-fold cross-validation) is trained on different inputs.
+95% bootstrap intervals over questions in brackets.
+
+| Input | Accuracy | Macro-F1 | F1 on "maybe" |
+|---|---|---|---|
+| Majority label | 0.552 (0.52-0.58) | 0.237 (0.23-0.25) | 0.00 |
+| Question only | 0.519 (0.49-0.55) | 0.396 (0.37-0.43) | 0.11 |
+| Evidence only (abstract context) | 0.567 (0.54-0.60) | 0.386 (0.36-0.41) | 0.03 |
+| Question + evidence | 0.569 (0.54-0.60) | 0.392 (0.36-0.42) | 0.05 |
+| Conclusion only | 0.673 (0.64-0.70) | 0.519 (0.49-0.55) | 0.15 |
+
+![PubMedQA inputs](pubmedqa_study/results/pubmedqa_inputs.png)
+
+Findings:
+
+1. **The question alone gives as much as the evidence.** Question-only macro-F1 is 0.40 and evidence-only
+   0.39, with overlapping intervals; adding the evidence to the question does not help (0.39). A word-level
+   model reads the label from how the question is phrased about as well as from the study it asks about.
+2. **The two inputs get different questions right.** Of the 1,000 questions, 36% are right from both, 16% only from
+   the question and 21% only from the evidence, so the question carries a separate cue, not a weaker copy of the
+   evidence.
+3. **Only the conclusion clearly helps** (macro-F1 0.52, accuracy 0.67), and "maybe" stays hard from every
+   input (F1 at most 0.15).
+4. For claim-checking systems this means a score on PubMedQA should be read against a question-only baseline; a
+   system that matches it has not shown that it uses the evidence.
+
+Limits: one simple classifier, not a language model; 1,000 questions; the expert-labelled split only. Kaggle CPU
+notebook: `notebooks/pubmedqa_inputs_cpu.ipynb`.
 
 ## Data and ethics
 No patient data is collected. Live evidence is retrieved from public drug-label records. Product labels are manufacturer-submitted labeling available through the U.S. National Library of Medicine's DailyMed service. Labels are not a substitute for professional clinical judgement. The prototype must not be used to make care decisions.
