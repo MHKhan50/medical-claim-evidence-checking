@@ -1,5 +1,7 @@
 # Medical claim evidence checking: drug-label claims and a PubMedQA shortcut study
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25132830.svg)](https://doi.org/10.5281/zenodo.25132830)
+
 Version 0.1.0
 
 A lightweight, reproducible **Agentic NLP** benchmark for checking whether medication-safety claims are supported by evidence in official Structured Product Label (SPL) documents.
