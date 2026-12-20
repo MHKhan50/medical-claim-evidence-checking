@@ -111,12 +111,12 @@ No patient data is collected. Live evidence is retrieved from public drug-label 
 
 `prototypes/medagentx/` holds an earlier local multi-agent prototype over de-identified clinical text (summary, literature context, risk flags, evidence check and report draft). It is kept here because it works on the same question as this benchmark: is a clinical claim supported by the evidence? It is a research prototype, not a medical device.
 
-## Author
-
-Muzammal Hussain, independent researcher, Glasgow, United Kingdom.
-ORCID: [0009-0001-2570-5686](https://orcid.org/0009-0001-2570-5686)
-
 ## Licence
 
 MIT. See `LICENSE`.
 
+## Authors
+
+**Muzammal Hussain**
+
+Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom (ORCID: [0009-0001-2570-5686](https://orcid.org/0009-0001-2570-5686)).
