@@ -1,8 +1,6 @@
 from typing import List, Sequence, Tuple
 
 import numpy as np
-import torch
-from sentence_transformers import SentenceTransformer
 
 
 class SemanticRetriever:
@@ -31,6 +29,10 @@ class SemanticRetriever:
 
         if not model_name or not model_name.strip():
             raise ValueError("model_name must not be empty")
+
+        # Imported here so that the rest of the package (and the hybrid retriever) works without torch.
+        import torch
+        from sentence_transformers import SentenceTransformer
 
         if device is None:
             device = "mps" if torch.backends.mps.is_available() else "cpu"
