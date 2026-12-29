@@ -1,5 +1,7 @@
 import pytest
 
+pytest.importorskip("sentence_transformers")
+
 from medevidence_agentbench.retrieval.semantic import SemanticRetriever
 
 
