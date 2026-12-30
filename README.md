@@ -118,6 +118,25 @@ MIT. See `LICENSE`.
 }
 ```
 
+## Checking claims people actually make
+
+`medevidence post` takes a post or a question, in English, Urdu or Roman Urdu, and checks every claim in it against
+the DailyMed label; the benchmark and the PubMedQA study are unchanged.
+
+```bash
+medevidence post "Ibuprofen hamal mein mehfooz hai. Bachon ko 400 mg de sakte hain." --drugs ibuprofen --lang ur-roman --html cards.html
+```
+
+| Part | What it does |
+|---|---|
+| Language | Roman Urdu and Urdu medical words (hamal, doodh pilana, gurde, khurak...) turned into the label's English words |
+| Single claims | a post split into one claim each, each tied to the drug it names |
+| Three answers | supported, contradicted (e.g. "safe in pregnancy" against "not recommended in pregnancy"), or not enough evidence, with the label sentence, section and link |
+| Numbers | doses in the claim compared with the label's numbers in the same unit |
+| Care | a note for any claim about children, the label's version and date, and "ask a pharmacist" in every plain answer |
+| Does it read the evidence? | `evidence_sensitivity` runs any judge with the evidence, with none and with opposite evidence |
+| Output | JSON and claim cards (HTML) |
+
 ## Authors
 
 **Muzammal Hussain**

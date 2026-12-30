@@ -8,7 +8,30 @@ def main():
     check = sub.add_parser("check", help="Check a claim against live DailyMed label evidence")
     check.add_argument("--drug", required=True)
     check.add_argument("--claim", required=True)
+    post = sub.add_parser("post", help="check every claim in a post or question (English, Urdu or Roman Urdu)")
+    post.add_argument("text", help="the text, or @file.txt")
+    post.add_argument("--drugs", required=True, help="comma-separated drug names to look for")
+    post.add_argument("--lang", default="en", choices=["en", "ur-roman"])
+    post.add_argument("--html", help="also write claim cards to this HTML file")
     args = parser.parse_args()
+    if args.command == "post":
+        from .claims import card, check_text, label_version
+        from .core import DailyMedTool, RetrievalAgent
+
+        text = open(args.text[1:], encoding="utf-8").read() if args.text.startswith("@") else args.text
+        tool = DailyMedTool()
+        retr = RetrievalAgent(tool)
+
+        def info(drug):
+            recs = tool.search(drug)
+            sid = recs[0].get("setid") if recs else None
+            return label_version(tool.fetch_label(sid)) if sid else {}
+
+        rows = check_text(text, [d.strip() for d in args.drugs.split(",")], retr.retrieve, info, args.lang)
+        print(json.dumps(rows, indent=2, ensure_ascii=False))
+        if args.html:
+            open(args.html, "w", encoding="utf-8").write("<meta charset='utf-8'>" + "".join(card(r) for r in rows))
+        return
     if args.command == "demo":
         result = {"project": "MedEvidence-AgentBench", "status": "ready",
                   "agent_trace": ["planner", "retrieval", "evidence_verifier", "citation_auditor"],
