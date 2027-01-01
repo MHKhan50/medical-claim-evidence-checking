@@ -172,3 +172,10 @@ not guess.
 **Muzammal Hussain**
 
 Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom (ORCID: [0009-0001-2570-5686](https://orcid.org/0009-0001-2570-5686)).
+
+## Medicine pairs from the labels
+
+`medevidence interactions warfarin aspirin metformin` checks every pair: each label's interaction, contraindication
+and warning sections are searched for the other medicine, and matching sentences are copied with the link.
+"Not mentioned" is never reported as safe. MediBridge uses this for the medicines in a patient's letter
+(`--labels`).

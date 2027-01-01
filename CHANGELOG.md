@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `interactions`: every pair in a medicine list checked against the labels; used by MediBridge.
 - `serve`: a simple page to check a medicine claim against the live label.
 - `report`: verdict charts in four colours and Markdown/LaTeX tables from checked claims; `post --json`.
 

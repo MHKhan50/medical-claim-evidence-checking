@@ -20,10 +20,22 @@ def main():
     sv = sub.add_parser("serve", help="a simple page: write a medicine and a claim, see the label's answer")
     sv.add_argument("--port", type=int, default=8796)
     sv.add_argument("--lan", action="store_true")
+    ix = sub.add_parser("interactions", help="every pair in a medicine list, checked against the labels")
+    ix.add_argument("drugs", nargs="+", help="two or more medicine names")
+    ix.add_argument("--output", default="interactions.md")
     rep = sub.add_parser("report", help="charts (four colours) and Markdown/LaTeX tables from checked claims JSON")
     rep.add_argument("results")
     rep.add_argument("--out", default="report")
     args = parser.parse_args()
+    if args.command == "interactions":
+        from . import interactions as IX
+
+        rows = IX.check(args.drugs)
+        open(args.output, "w", encoding="utf-8").write(IX.markdown(rows))
+        for r in rows:
+            print(f"{r['pair']}: {r['status']}")
+        print(f"{IX.ASK}\nwritten to {args.output}")
+        return 0
     if args.command == "post":
         from .claims import card, check_text, label_version
         from .core import DailyMedTool, RetrievalAgent
