@@ -179,3 +179,8 @@ Software engineer, data scientist and AI researcher based in Glasgow, United Kin
 and warning sections are searched for the other medicine, and matching sentences are copied with the link.
 "Not mentioned" is never reported as safe. MediBridge uses this for the medicines in a patient's letter
 (`--labels`).
+
+## Papers from MUAVİN's deep research
+
+Run `muavin deepresearch "your question" --out folder`, then `medevidence check --drug metformin --claim "..." --research folder`. Related papers (title, year, venue, DOI)
+are added as background reading, kept apart from the primary evidence; they never change a verdict or a figure.

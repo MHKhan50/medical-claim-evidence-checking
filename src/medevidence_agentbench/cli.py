@@ -11,6 +11,7 @@ def main():
     check = sub.add_parser("check", help="Check a claim against live DailyMed label evidence")
     check.add_argument("--drug", required=True)
     check.add_argument("--claim", required=True)
+    check.add_argument("--research", help="a MUAVİN deep research folder (papers.json): add related papers to read")
     post = sub.add_parser("post", help="check every claim in a post or question (English, Urdu or Roman Urdu)")
     post.add_argument("text", help="the text, or @file.txt")
     post.add_argument("--drugs", required=True, help="comma-separated drug names to look for")
@@ -75,6 +76,14 @@ def main():
             result = AgentOrchestrator().run(args.drug, args.claim)
         except Exception as exc:
             result = {"error": str(exc), "research_only": True}
+        if args.research:
+            from . import research_link as RL
+
+            papers = RL.related(RL.load(args.research), args.claim, must=args.drug)
+            result["research_papers"] = [{"title": p.get("title"), "year": p.get("year"), "doi": p.get("doi"),
+                                          "venue": p.get("venue")} for p in papers]
+            result["research_note"] = ("Papers from MUAVİN's literature search, for further reading; the verdict "
+                                       "above rests on the label only.")
     print(json.dumps(result, indent=2, ensure_ascii=False))
 
 if __name__ == "__main__":
