@@ -167,6 +167,18 @@ for each claim:
 The label is fetched live, so the computer needs internet. If DailyMed cannot be reached, the page says so and does
 not guess.
 
+
+## Use it as an MCP server
+
+MCP (Model Context Protocol) is the open standard agents and AI apps use to find and call each other's tools.
+`medevidence-mcp` (or `python -m medevidence_agentbench.mcp_server`) starts medevidence_agentbench as an MCP server over stdio, with no extra packages:
+its commands become tools that MUAVİN, other agents, or any MCP client can call. Commands that serve, send, publish
+or delete are not offered, so a person still takes those steps. A client configuration looks like:
+
+```json
+{"mcpServers": {"medevidence": {"command": "medevidence-mcp"}}}
+```
+
 ## Authors
 
 **Muzammal Hussain**

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- MCP server (`medevidence-mcp`): the agent's commands as tools for other agents and MCP clients.
 - `--smpc`: a UK SmPC file as the label, cited by section.
 - `--research`: related papers from MUAVİN's deep research as background reading.
 - `interactions`: every pair in a medicine list checked against the labels; used by MediBridge.
