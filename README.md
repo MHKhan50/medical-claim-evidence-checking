@@ -152,6 +152,21 @@ The `report` command writes:
 The charts use four colours only: green for supported, red for contradicted, yellow for not enough evidence, and blue
 for not checked.
 
+## A simple page
+
+```bash
+python -m medevidence_agentbench.cli serve          # http://127.0.0.1:8796
+```
+
+Write one or more medicine names and a claim, or paste a post in English, Urdu or Roman Urdu. The page shows a card
+for each claim:
+- whether the official label (DailyMed) supports it, contradicts it, or does not say;
+- the label's own words;
+- advice to ask a pharmacist or doctor.
+
+The label is fetched live, so the computer needs internet. If DailyMed cannot be reached, the page says so and does
+not guess.
+
 ## Authors
 
 **Muzammal Hussain**

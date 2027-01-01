@@ -17,6 +17,9 @@ def main():
     post.add_argument("--lang", default="en", choices=["en", "ur-roman"])
     post.add_argument("--html", help="also write claim cards to this HTML file")
     post.add_argument("--json", help="also write the checked claims to this JSON file (for the report command)")
+    sv = sub.add_parser("serve", help="a simple page: write a medicine and a claim, see the label's answer")
+    sv.add_argument("--port", type=int, default=8796)
+    sv.add_argument("--lan", action="store_true")
     rep = sub.add_parser("report", help="charts (four colours) and Markdown/LaTeX tables from checked claims JSON")
     rep.add_argument("results")
     rep.add_argument("--out", default="report")
@@ -40,6 +43,10 @@ def main():
             open(args.html, "w", encoding="utf-8").write("<meta charset='utf-8'>" + "".join(card(r) for r in rows))
         if args.json:
             open(args.json, "w", encoding="utf-8").write(json.dumps(rows, indent=1, ensure_ascii=False))
+        return
+    if args.command == "serve":
+        from .web import serve
+        serve(args.port, args.lan)
         return
     if args.command == "report":
         from pathlib import Path

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `serve`: a simple page to check a medicine claim against the live label.
 - `report`: verdict charts in four colours and Markdown/LaTeX tables from checked claims; `post --json`.
 
 All notable changes to this project, newest first.
