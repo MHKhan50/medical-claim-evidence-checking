@@ -184,3 +184,10 @@ and warning sections are searched for the other medicine, and matching sentences
 
 Run `muavin deepresearch "your question" --out folder`, then `medevidence check --drug metformin --claim "..." --research folder`. Related papers (title, year, venue, DOI)
 are added as background reading, kept apart from the primary evidence; they never change a verdict or a figure.
+
+## UK labels (SmPC)
+
+`medevidence check --drug metformin --claim "..." --smpc metformin_smpc.pdf` uses a UK Summary of Product
+Characteristics, downloaded by you from products.mhra.gov.uk or medicines.org.uk, as the label. It is split into its
+numbered sections (4.1 indications, 4.3 contraindications, 4.5 interactions, 4.8 undesirable effects...) and cited
+as `smpc:<file>#section-<n>`. The tool does not download from those sites.

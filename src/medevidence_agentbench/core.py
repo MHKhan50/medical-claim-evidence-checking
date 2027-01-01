@@ -219,7 +219,7 @@ class CitationAuditorAgent:
         valid = [
             e for e in evidence
             if e.source_url.startswith(
-                "https://dailymed.nlm.nih.gov/"
+                ("https://dailymed.nlm.nih.gov/", "smpc:")
             )
         ]
 

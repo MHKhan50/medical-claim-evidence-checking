@@ -11,6 +11,8 @@ def main():
     check = sub.add_parser("check", help="Check a claim against live DailyMed label evidence")
     check.add_argument("--drug", required=True)
     check.add_argument("--claim", required=True)
+    check.add_argument("--smpc", help="a UK SmPC (PDF or text from products.mhra.gov.uk or medicines.org.uk) to use "
+                       "as the label instead of DailyMed")
     check.add_argument("--research", help="a MUAVİN deep research folder (papers.json): add related papers to read")
     post = sub.add_parser("post", help="check every claim in a post or question (English, Urdu or Roman Urdu)")
     post.add_argument("text", help="the text, or @file.txt")
@@ -73,7 +75,13 @@ def main():
                   "note": "Use 'check' for live DailyMed retrieval. No synthetic medical evidence is presented."}
     else:
         try:
-            result = AgentOrchestrator().run(args.drug, args.claim)
+            if args.smpc:
+                from .smpc import SmPCRetriever
+
+                result = AgentOrchestrator(SmPCRetriever(args.smpc)).run(args.drug, args.claim)
+                result["label_source"] = "UK SmPC file"
+            else:
+                result = AgentOrchestrator().run(args.drug, args.claim)
         except Exception as exc:
             result = {"error": str(exc), "research_only": True}
         if args.research:
