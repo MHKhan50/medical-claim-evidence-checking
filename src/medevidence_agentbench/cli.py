@@ -16,6 +16,10 @@ def main():
     post.add_argument("--drugs", required=True, help="comma-separated drug names to look for")
     post.add_argument("--lang", default="en", choices=["en", "ur-roman"])
     post.add_argument("--html", help="also write claim cards to this HTML file")
+    post.add_argument("--json", help="also write the checked claims to this JSON file (for the report command)")
+    rep = sub.add_parser("report", help="charts (four colours) and Markdown/LaTeX tables from checked claims JSON")
+    rep.add_argument("results")
+    rep.add_argument("--out", default="report")
     args = parser.parse_args()
     if args.command == "post":
         from .claims import card, check_text, label_version
@@ -34,6 +38,14 @@ def main():
         print(json.dumps(rows, indent=2, ensure_ascii=False))
         if args.html:
             open(args.html, "w", encoding="utf-8").write("<meta charset='utf-8'>" + "".join(card(r) for r in rows))
+        if args.json:
+            open(args.json, "w", encoding="utf-8").write(json.dumps(rows, indent=1, ensure_ascii=False))
+        return
+    if args.command == "report":
+        from pathlib import Path
+
+        from . import report
+        print(json.dumps(report.write(report.load(Path(args.results)), Path(args.out)), indent=1))
         return
     if args.command == "demo":
         result = {"project": "MedEvidence-AgentBench", "status": "ready",

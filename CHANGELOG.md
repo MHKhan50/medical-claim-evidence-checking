@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `report`: verdict charts in four colours and Markdown/LaTeX tables from checked claims; `post --json`.
+
 All notable changes to this project, newest first.
 
 ## 2026-12-30

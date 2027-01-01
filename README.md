@@ -137,6 +137,21 @@ medevidence post "Ibuprofen hamal mein mehfooz hai. Bachon ko 400 mg de sakte ha
 | Does it read the evidence? | `evidence_sensitivity` runs any judge with the evidence, with none and with opposite evidence |
 | Output | JSON and claim cards (HTML) |
 
+## Charts and tables for a report or paper
+
+```bash
+python -m medevidence_agentbench.cli post @posts.txt --drugs ibuprofen,metformin --json checked.json
+python -m medevidence_agentbench.cli report checked.json --out report/
+```
+
+The `report` command writes:
+- `verdicts.png`: how many claims were supported, contradicted, had not enough evidence, or were not checked;
+- `by_drug.png`: the same counts for each drug;
+- the table as `table.md` (Markdown) and `table.tex` (LaTeX with booktabs), ready for a paper.
+
+The charts use four colours only: green for supported, red for contradicted, yellow for not enough evidence, and blue
+for not checked.
+
 ## Authors
 
 **Muzammal Hussain**
