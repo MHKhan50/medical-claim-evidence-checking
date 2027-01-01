@@ -1,0 +1,7 @@
+# Changelog
+
+All notable changes to this project, newest first.
+
+## 2026-12-30
+
+- Claims in posts: Roman Urdu and Urdu medical words, claim splitting, supported/contradicted/not enough evidence with the label sentence, dose number check, child-dose note, label version, evidence-sensitivity test, plain answers, claim cards
