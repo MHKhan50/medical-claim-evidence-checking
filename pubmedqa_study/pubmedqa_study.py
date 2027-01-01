@@ -86,8 +86,8 @@ def boot(y, p, metric, n=2000):
 def run(df: pd.DataFrame, out: str, folds: int = 10) -> dict:
     os.makedirs(out, exist_ok=True)
     y = df["label"].to_numpy()
-    macro = lambda a, b: f1_score(a, b, average="macro", labels=list(LABELS), zero_division=0)  # noqa: E731
-    res = {"n": int(len(df)), "label_share": {k: float((y == k).mean()) for k in LABELS}, "folds": folds,
+    macro = lambda a, b: f1_score(a, b, average="macro", labels=list(LABELS), zero_division=0)
+    res = {"n": len(df), "label_share": {k: float((y == k).mean()) for k in LABELS}, "folds": folds,
            "results": {}}
     preds = {}
     for inp in INPUTS:

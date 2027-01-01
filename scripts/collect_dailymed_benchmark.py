@@ -2,9 +2,9 @@ import argparse
 import hashlib
 import json
 import re
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
-import xml.etree.ElementTree as ET
 
 from medevidence_agentbench.core import DailyMedTool
 
@@ -29,7 +29,7 @@ def xml_value(root, element_name, attribute):
 def passage_id(source_key, section_index, passage_index, text):
     payload = (
         f"{source_key}|{section_index}|{passage_index}|{text}"
-    ).encode("utf-8")
+    ).encode()
     return hashlib.sha256(payload).hexdigest()[:20]
 
 

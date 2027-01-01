@@ -1,7 +1,16 @@
 import xml.etree.ElementTree as ET
 
-from medevidence_agentbench.claims import (card, check_text, child_warning, evidence_sensitivity, label_version,
-                                           numbers_check, split_claims, stance, to_english)
+from medevidence_agentbench.claims import (
+    card,
+    check_text,
+    child_warning,
+    evidence_sensitivity,
+    label_version,
+    numbers_check,
+    split_claims,
+    stance,
+    to_english,
+)
 from medevidence_agentbench.core import Evidence
 
 URL = "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=x"

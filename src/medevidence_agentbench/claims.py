@@ -9,8 +9,8 @@ from __future__ import annotations
 
 import html
 import re
-from dataclasses import dataclass
-from typing import Callable, Dict, List, Optional, Sequence
+from collections.abc import Sequence
+from typing import Callable, Dict, List, Optional
 
 from .core import Evidence
 
@@ -49,7 +49,7 @@ def split_claims(text: str, drugs: Sequence[str] = ()) -> List[Dict[str, str]]:
             continue
         for sub in re.split(r"\s+and\s+(?=(?:it|this|they|is|are|can|may|should|causes?|helps?)\b)", p):
             sub = sub.strip()
-            found = next((d for d in drugs if re.search(rf"\b{re.escape(d)}\b", sub, re.I)), "")
+            found = next((d for d in drugs if re.search(rf"\b{re.escape(d)}\b", sub, re.IGNORECASE)), "")
             last = found or last
             if len(sub) >= 6:
                 out.append({"drug": last, "claim": sub})
@@ -59,10 +59,10 @@ def split_claims(text: str, drugs: Sequence[str] = ()) -> List[Dict[str, str]]:
 # --------------------------------------------------------------------------- verdicts
 
 NEGATIVE = re.compile(r"\b(contraindicated|do not|should not|must not|not recommended|avoid|is not safe|"
-                      r"has not been established|not been established|not approved|discontinue)\b", re.I)
-NEG_CLAIM = re.compile(r"\b(not|never|unsafe|avoid|dangerous|harmful|harm|bad)\b", re.I)
-POS_CLAIM = re.compile(r"\b(safe|fine|ok|okay|can be (used|taken)|may be (used|taken)|approved)\b", re.I)
-NUM = re.compile(r"(\d+(?:\.\d+)?)\s*(mg|mcg|µg|g|ml|units?|iu|tablets?|times)\b", re.I)
+                      r"has not been established|not been established|not approved|discontinue)\b", re.IGNORECASE)
+NEG_CLAIM = re.compile(r"\b(not|never|unsafe|avoid|dangerous|harmful|harm|bad)\b", re.IGNORECASE)
+POS_CLAIM = re.compile(r"\b(safe|fine|ok|okay|can be (used|taken)|may be (used|taken)|approved)\b", re.IGNORECASE)
+NUM = re.compile(r"(\d+(?:\.\d+)?)\s*(mg|mcg|µg|g|ml|units?|iu|tablets?|times)\b", re.IGNORECASE)
 
 
 def best_sentence(claim: str, ev: Evidence) -> str:
@@ -150,7 +150,7 @@ def check_text(text: str, drugs: Sequence[str], retrieve: Callable[[str, str], L
 
 def label_version(root) -> Dict:
     """Version number and effective date of an SPL document (from its XML root)."""
-    ns = lambda e: e.tag.split("}")[-1]  # noqa: E731
+    ns = lambda e: e.tag.split("}")[-1]
     out = {}
     for el in root.iter():
         if ns(el) == "versionNumber" and "version" not in out:

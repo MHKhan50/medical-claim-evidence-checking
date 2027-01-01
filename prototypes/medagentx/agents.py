@@ -1,5 +1,6 @@
-import requests
 from datetime import datetime, timezone
+
+import requests
 
 STAGES = [
     ("1. Patient Data Summary Agent",

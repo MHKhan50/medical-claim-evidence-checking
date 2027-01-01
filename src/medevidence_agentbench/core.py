@@ -1,7 +1,7 @@
 import re
 import xml.etree.ElementTree as ET
-from dataclasses import dataclass, asdict
-from typing import List, Dict, Any
+from dataclasses import asdict, dataclass
+from typing import Any, Dict, List
 
 import requests
 from sklearn.feature_extraction.text import TfidfVectorizer

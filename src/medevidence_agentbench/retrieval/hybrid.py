@@ -1,4 +1,5 @@
-from typing import List, Sequence, Tuple
+from collections.abc import Sequence
+from typing import List, Tuple
 
 from .semantic import SemanticRetriever
 from .tfidf import TfidfRetriever

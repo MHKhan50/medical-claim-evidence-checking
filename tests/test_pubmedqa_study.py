@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "pubmedqa_study"))
-import pubmedqa_study as pq  # noqa: E402
+import pubmedqa_study as pq
 
 
 def _fake(n=300, seed=0):

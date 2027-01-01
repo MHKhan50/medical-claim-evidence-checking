@@ -1,5 +1,8 @@
-import argparse, json
+import argparse
+import json
+
 from .core import AgentOrchestrator
+
 
 def main():
     parser = argparse.ArgumentParser(prog="medevidence", description="Agentic medication-label evidence benchmark")

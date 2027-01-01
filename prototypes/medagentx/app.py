@@ -1,8 +1,9 @@
 import os
-import streamlit as st
+
 import requests
-from dotenv import load_dotenv
+import streamlit as st
 from agents import run_pipeline
+from dotenv import load_dotenv
 
 load_dotenv()
 st.set_page_config(page_title="MedAgentX AI", page_icon="🏥", layout="wide")

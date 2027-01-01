@@ -2,7 +2,7 @@
 
 from importlib import import_module
 
-__all__ = ["TfidfRetriever", "SemanticRetriever", "HybridRetriever"]
+__all__ = ["HybridRetriever", "SemanticRetriever", "TfidfRetriever"]
 
 
 def __getattr__(name):
